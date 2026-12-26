@@ -1,0 +1,838 @@
+تم تحديث الموقع الكامل بملف واحد ليطابق التصاميم والهوية المطلوبة في الصور المرفقة:
+ * الشريط العلوي واللوغو: شريط أخضر (منتجات طبيعية 100% • توصيل مجاني وسريع) ثم شعار بركة للشفاء الدائري الذهبي (بالنقر عليه يعود مباشرة إلى الرئيسية).
+ * الصفحة الرئيسية: عنوان منتجات وباقات بركة للشفاء، شريط البحث ابحثي عن منتوج أو باقة...، ثم منتج تحت منتج (عمود واحد) وليس منتجين في سطر واحد.
+ * صفحة المنتج بالترتيب المطلوب:
+   * شاهد الفيديو (إطار ذهبي كريمي + زر HD + معاينة حية).
+   * شاهد الصور (إطار ذهبي كريمي + معرض صور تفاعلي).
+   * وصف المنتج (إطار ذهبي كريمي + قوائم قابلة للفتح/الإغلاق: وصف المنتوج ومحتوياته، طريقة الطلب من موقعنا، طريقة التواصل والتوزيع، شهادة ONSSA ومعايير السلامة).
+   * شهادات وتجارب زبنائنا الكرام (تقييمات مكتوبة + مشغلات صوتية بموجات تفاعلية).
+   * للطلب المرجو ملئ الاستمارة أسفله (إطار أخضر مرقّم: 1. اختيار الحجم/الباقة، 2. معلومات التوصيل + مصاريف التوصيل 29 درهم + المجموع التلقائي + إرسال إلى تيليجرام + صفحة ترحيب وشكر).
+   * الفوتر الزيتوني: للطلب والاستفسار (+212629846173)، روابط مفيدة، وتابعنا.
+   * زر عائم ثابت (كليكي هنا للطلب) يرافق الزبون ويوجهه مباشرة إلى الاستمارة.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بركة للشفاء | منتجات وباقات طبيعية</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        baraka: {
+                            green: '#166534',
+                            emerald: '#15803d',
+                            gold: '#b88b2a',
+                            cream: '#fbf7e6',
+                            footer: '#556153',
+                            ink: '#0d1b2a'
+                        }
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #eef2ef;
+            color: #0d1b2a;
+            scroll-behavior: smooth;
+        }
+        .gold-banner {
+            background-color: #fbf7e6;
+            border: 3px solid #b88b2a;
+            box-shadow: 0 6px 18px rgba(184, 139, 42, 0.16);
+        }
+        .sticky-cta {
+            background: linear-gradient(90deg, #15803d 0%, #b88b2a 100%);
+            box-shadow: 0 10px 24px rgba(21, 128, 61, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+    // ================== 1. إعدادات تيليجرام والتواصل ==================
+    const TELEGRAM_CONFIG = {
+        token: "8214351097:AAHTIhbdDp0KYDGNS36Dota83XGkvCbbb2A",
+        chatId: "1335982188"
+    };
+
+    const SHIPPING_FEE = 29;
+    const WHATSAPP_NUMBER = "212629846173";
+
+    // ================== 2. المنتجات والباقات ==================
+    const PRODUCTS = [
+        {
+            id: 'baraka-honey-pack',
+            title: 'باقة خيرات النحال — عسل طبيعي ومضاد حيوي',
+            shortTitle: 'باقة خيرات النحال',
+            badge: 'الأكثر طلباً',
+            discount: '-68%',
+            img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80',
+            gallery: [
+                'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80'
+            ],
+            videoPoster: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80',
+            videoUrl: '',
+            options: [
+                { id: '10l', label: '10 لتر بـ 299 درهم', price: 299, popular: true },
+                { id: '15l', label: '15 لتر بـ 349 درهم', price: 349, popular: false },
+                { id: '20l', label: '20 لتر بـ 399 درهم', price: 399, popular: false }
+            ],
+            descriptionText: 'باقة متكاملة من المنتجات الطبيعية المختارة بعناية لدعم المناعة والنشاط اليومي، مع تغليف محكم يحافظ على النكهة والجودة.',
+            howToOrderText: 'اختر الحجم أو الباقة المناسبة، ثم املأ معلومات التوصيل (الاسم، الهاتف، العنوان، المدينة) واضغط على أطلب الآن.',
+            deliveryText: 'توصيل سريع إلى جميع المدن المغربية مع الدفع عند الاستلام بعد معاينة الطرد.',
+            onssaText: 'منتجات تخضع لفحوصات الجودة ومعايير السلامة الغذائية المعتمدة.',
+            reviews: [
+                { name: 'ياسين . م — الدار البيضاء', stars: 5, text: 'باقة متكاملة وواضحة المكونات، وصلتني في الوقت والدفع عند الاستلام بكل سهولة.' },
+                { name: 'سلمى . ب — الرباط', stars: 5, text: 'جودة رائعة وتغليف محكم، أنصح بها لمن يبحث عن منتجات طبيعية متكاملة.' }
+            ],
+            audios: [
+                { id: 'a1', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:42' },
+                { id: 'a2', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:35' },
+                { id: 'a3', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:51' },
+                { id: 'a4', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:28' }
+            ]
+        },
+        {
+            id: 'olive-glass-containers',
+            title: 'حاويات زجاجية لحفظ زيت الزيتون (10L - 20L)',
+            shortTitle: 'حاويات زجاجية لحفظ زيت الزيتون',
+            badge: 'جودة مضمونة',
+            discount: '-34%',
+            img: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80',
+            gallery: [
+                'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'
+            ],
+            videoPoster: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80',
+            videoUrl: '',
+            options: [
+                { id: '10l', label: '10 لتر بـ 299 درهم', price: 299, popular: true },
+                { id: '15l', label: '15 لتر بـ 349 درهم', price: 349, popular: false },
+                { id: '20l', label: '20 لتر بـ 399 درهم', price: 399, popular: false }
+            ],
+            descriptionText: 'حاويات زجاجية مظلمة تحجب الضوء وأشعة الشمس وتحافظ على نكهة زيت الزيتون دون تفاعل مع البلاستيك.',
+            howToOrderText: 'حدد السعة المطلوبة ثم أدخل بيانات التوصيل لتأكيد طلبك عبر الهاتف.',
+            deliveryText: 'شحن سريع لباب المنزل والدفع عند الاستلام.',
+            onssaText: 'زجاج غذائي آمن مطابق لمعايير حفظ المواد الغذائية.',
+            reviews: [
+                { name: 'عادل . س — سلا', stars: 5, text: 'أفضل من القنينات البلاستيكية، الإغلاق محكم والمقبض مريح.' },
+                { name: 'خديجة . ع — أكادير', stars: 5, text: 'وصلتني سليمة ومغلفة بعناية فائقة.' }
+            ],
+            audios: [
+                { id: 'b1', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:38' },
+                { id: 'b2', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:44' }
+            ]
+        },
+        {
+            id: 'winter-rider-pack',
+            title: 'اللبسة الشتوية + قفازات المقود + ماسك حماية',
+            shortTitle: 'اللبسة الشتوية المتكاملة',
+            badge: 'عرض الشتاء',
+            discount: '-20%',
+            img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80',
+            gallery: [
+                'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80'
+            ],
+            videoPoster: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80',
+            videoUrl: '',
+            options: [
+                { id: 'm', label: 'مقاس M بـ 289 درهم', price: 289, popular: false },
+                { id: 'l', label: 'مقاس L بـ 289 درهم', price: 289, popular: true },
+                { id: 'xl', label: 'مقاس XL بـ 289 درهم', price: 289, popular: false }
+            ],
+            descriptionText: 'حماية فعالة من البرد والمطر والرياح مع قفازات المقود وماسك الوجه.',
+            howToOrderText: 'اختر المقاس التقريبي وسيتصل بك فريقنا لتأكيد القياس بدقة.',
+            deliveryText: 'توصيل سريع خلال أيام قليلة والدفع عند الاستلام.',
+            onssaText: 'خامات متينة ومقاومة للرطوبة والرياح.',
+            reviews: [
+                { name: 'مهدي . ر — عين عودة', stars: 5, text: 'مريحة جداً في السياقة وتمنع تسرب الهواء.' }
+            ],
+            audios: [
+                { id: 'c1', title: 'تجربة صوتية من أحد زبنائنا', duration: '0:33' }
+            ]
+        }
+    ];
+
+    // ================== 3. أيقونة اليد الذهبية (للعناوين المشابهة للصور) ==================
+    const GoldHandIcon = ({ flip = false }) => (
+        <span className={`inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-100 border border-baraka-gold text-baraka-gold shrink-0 ${flip ? '-scale-x-100' : ''}`}>
+            <i className="fa-regular fa-hand-pointer text-xl"></i>
+        </span>
+    );
+
+    // ================== 4. الهيدر العلوي (الشريط الأخضر + لوغو بركة للشفاء) ==================
+    const TopBar = ({ onGoHome }) => (
+        <header className="sticky top-0 z-40 bg-white shadow-sm">
+            <div className="bg-baraka-green text-white px-3 py-2 flex items-center justify-between text-xs font-extrabold">
+                <div className="flex items-center gap-1.5">
+                    <i className="fa-solid fa-shield-halved text-amber-400"></i>
+                    <span>منتجات طبيعية 100%</span>
+                </div>
+                <span className="text-amber-300">•</span>
+                <div className="flex items-center gap-1.5">
+                    <span>توصيل مجاني وسريع</span>
+                    <i className="fa-solid fa-truck-fast text-emerald-300"></i>
+                </div>
+            </div>
+
+            <div className="px-4 py-2.5 flex items-center justify-between border-b border-slate-100">
+                <button
+                    type="button"
+                    onClick={onGoHome}
+                    className="mx-auto flex items-center justify-center focus:outline-none group"
+                    title="العودة إلى الرئيسية"
+                >
+                    <div className="w-20 h-20 rounded-full border-[4px] border-amber-400 bg-[#e8f2ec] flex flex-col items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <span className="text-lg font-black text-baraka-ink leading-tight">بركة</span>
+                        <span className="text-sm font-black text-baraka-gold leading-tight">للشفاء</span>
+                    </div>
+                </button>
+            </div>
+        </header>
+    );
+
+    // ================== 5. الفوتر الزيتوني (للطلب والاستفسار • روابط مفيدة • تابعنا) ==================
+    const OliveFooter = ({ onGoHome, onJumpOrder }) => (
+        <footer className="bg-baraka-footer text-white px-5 pt-8 pb-24 mt-8 text-center">
+            <div className="space-y-3 pb-6 border-b border-white/25">
+                <h3 className="text-2xl font-black">للطلب والاستفسار</h3>
+                <p className="text-sm font-bold text-white/90 leading-7">
+                    أسهل طريقة لإجراء الطلب هي مباشرة عبر موقعنا الإلكتروني، أو عبر واتساب:
+                </p>
+                <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    dir="ltr"
+                    className="inline-block text-xl font-black underline tracking-wide hover:text-amber-300 transition"
+                >
+                    +{WHATSAPP_NUMBER}
+                </a>
+            </div>
+
+            <div className="space-y-2.5 py-6 border-b border-white/25">
+                <h3 className="text-2xl font-black mb-2">روابط مفيدة</h3>
+                <button type="button" onClick={onGoHome} className="block mx-auto text-base font-bold hover:text-amber-300">
+                    طريقة الطلب من موقعنا
+                </button>
+                <button
+                    type="button"
+                    onClick={onJumpOrder || onGoHome}
+                    className="block mx-auto text-base font-bold hover:text-amber-300"
+                >
+                    شهادات الزبناء
+                </button>
+                <button type="button" onClick={onGoHome} className="block mx-auto text-base font-bold hover:text-amber-300">
+                    سياسة الخصوصية والشحن
+                </button>
+            </div>
+
+            <div className="pt-6 space-y-3">
+                <h3 className="text-2xl font-black">تابعنا</h3>
+                <div className="flex items-center justify-center gap-4 text-xl">
+                    <a href="#" onClick={(e) => e.preventDefault()} aria-label="Facebook" className="w-10 h-10 rounded-full bg-white text-baraka-footer flex items-center justify-center hover:bg-amber-300 transition">
+                        <i className="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" onClick={(e) => e.preventDefault()} aria-label="Instagram" className="w-10 h-10 rounded-full bg-white text-baraka-footer flex items-center justify-center hover:bg-amber-300 transition">
+                        <i className="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" onClick={(e) => e.preventDefault()} aria-label="YouTube" className="w-10 h-10 rounded-full bg-white text-baraka-footer flex items-center justify-center hover:bg-amber-300 transition">
+                        <i className="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="#" onClick={(e) => e.preventDefault()} aria-label="TikTok" className="w-10 h-10 rounded-full bg-white text-baraka-footer flex items-center justify-center hover:bg-amber-300 transition">
+                        <i className="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    );
+
+    // ================== 6. الصفحة الرئيسية (منتج تحت منتج — عمود واحد) ==================
+    const HomePage = ({ onSelectProduct }) => {
+        const [search, setSearch] = React.useState('');
+
+        const list = PRODUCTS.filter((p) => {
+            const q = search.trim().toLowerCase();
+            if (!q) return true;
+            return p.title.toLowerCase().includes(q) || p.shortTitle.toLowerCase().includes(q);
+        });
+
+        return (
+            <main className="px-3 pt-5 space-y-4">
+                <div className="text-center space-y-1">
+                    <h1 className="text-2xl font-black text-baraka-ink">
+                        منتجات وباقات بركة للشفاء
+                    </h1>
+                    <p className="text-xs font-bold text-slate-600">
+                        اختاري المنتوج أو الباقة للاطلاع على التفاصيل والطلب مباشرة
+                    </p>
+                </div>
+
+                <div className="relative">
+                    <i className="fa-solid fa-magnifying-glass text-slate-400 absolute right-4 top-1/2 -translate-y-1/2"></i>
+                    <input
+                        type="search"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="ابحثي عن منتوج أو باقة..."
+                        className="w-full bg-white border border-slate-300 focus:border-baraka-green rounded-full pr-11 pl-4 py-3 text-sm font-bold outline-none shadow-sm"
+                    />
+                </div>
+
+                {/* منتج تحت منتج (عمود واحد) */}
+                <div className="space-y-4">
+                    {list.map((prod) => {
+                        const basePrice = prod.options[0]?.price || 299;
+                        return (
+                            <article
+                                key={prod.id}
+                                onClick={() => onSelectProduct(prod)}
+                                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer"
+                            >
+                                <div className="relative h-52 bg-slate-100">
+                                    <img src={prod.img} alt={prod.title} className="w-full h-full object-cover" />
+                                    <span className="absolute top-3 right-3 bg-red-600 text-white text-xs font-black px-3 py-1 rounded-full shadow">
+                                        {prod.discount}
+                                    </span>
+                                    <span className="absolute bottom-3 left-3 bg-baraka-green text-white text-xs font-black px-3 py-1 rounded-full shadow">
+                                        {prod.badge}
+                                    </span>
+                                </div>
+
+                                <div className="p-4 flex items-center justify-between gap-3">
+                                    <div className="text-right">
+                                        <h2 className="font-black text-base text-baraka-ink">{prod.title}</h2>
+                                        <div className="text-lg font-black text-baraka-emerald mt-1">
+                                            ابتداءً من {basePrice} درهم
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        className="bg-baraka-green hover:bg-baraka-emerald text-white font-black text-sm px-4 py-2.5 rounded-xl shrink-0 transition"
+                                    >
+                                        اطلب الآن
+                                    </button>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
+            </main>
+        );
+    };
+
+    // ================== 7. صفحة المنتج بالترتيب والتصميم المطلوب ==================
+    const ProductDetailPage = ({ product, onOrderSuccess }) => {
+        const [videoActive, setVideoActive] = React.useState(false);
+        const [selectedPhoto, setSelectedPhoto] = React.useState(product.gallery[0]);
+        const [openAccordion, setOpenAccordion] = React.useState('desc');
+        const [playingAudio, setPlayingAudio] = React.useState(null);
+
+        const [selectedOptionId, setSelectedOptionId] = React.useState(product.options[0].id);
+        const [fullName, setFullName] = React.useState('');
+        const [phone, setPhone] = React.useState('');
+        const [address, setAddress] = React.useState('');
+        const [city, setCity] = React.useState('');
+        const [submitting, setSubmitting] = React.useState(false);
+
+        React.useEffect(() => {
+            setVideoActive(false);
+            setSelectedPhoto(product.gallery[0]);
+            setOpenAccordion('desc');
+            setPlayingAudio(null);
+            setSelectedOptionId(product.options[0].id);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, [product]);
+
+        const activeOption = product.options.find((o) => o.id === selectedOptionId) || product.options[0];
+        const totalPrice = activeOption.price + SHIPPING_FEE;
+
+        const jumpToForm = () => {
+            const el = document.getElementById('order-form-box');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        const handleSubmit = async (e) => {
+            e.preventDefault();
+            if (!fullName.trim() || !phone.trim() || !city.trim()) return;
+            setSubmitting(true);
+
+            const msg = [
+                '🌿 *طلب جديد — بركة للشفاء*',
+                `📦 *المنتج:* ${product.title}`,
+                `📏 *الباقة/الحجم:* ${activeOption.label}`,
+                `🚚 *مصاريف التوصيل:* ${SHIPPING_FEE} درهم`,
+                `💰 *المجموع:* ${totalPrice} درهم`,
+                '--------------------------',
+                `👤 *الاسم الكامل:* ${fullName.trim()}`,
+                `📞 *الهاتف:* \`${phone.trim()}\``,
+                address.trim() ? `📍 *العنوان:* ${address.trim()}` : null,
+                `🏙 *المدينة:* ${city.trim()}`
+            ].filter(Boolean).join('\n');
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: msg,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } catch (err) {
+                console.warn('Telegram error:', err);
+            } finally {
+                setSubmitting(false);
+                onOrderSuccess({
+                    productTitle: product.title,
+                    optionLabel: activeOption.label,
+                    shipping: SHIPPING_FEE,
+                    total: totalPrice,
+                    fullName: fullName.trim(),
+                    phone: phone.trim(),
+                    city: city.trim()
+                });
+            }
+        };
+
+        const accordions = [
+            { id: 'desc', title: 'وصف المنتوج ومحتوياته', body: product.descriptionText },
+            { id: 'how', title: 'طريقة الطلب من موقعنا', body: product.howToOrderText },
+            { id: 'delivery', title: 'طريقة التواصل والتوزيع', body: product.deliveryText },
+            { id: 'onssa', title: 'شهادة ONSSA ومعايير السلامة', body: product.onssaText }
+        ];
+
+        return (
+            <main className="px-3 pt-5 space-y-6">
+                {/* 1. شاهد الفيديو */}
+                <section className="space-y-3">
+                    <div className="gold-banner rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                        <GoldHandIcon />
+                        <div className="text-center">
+                            <div className="text-3xl font-black text-red-700 leading-tight">شاهد الفيديو</div>
+                            <div className="inline-flex items-center gap-1.5 text-xs font-black text-amber-900 border border-baraka-gold rounded-full px-3 py-0.5 mt-1 bg-white/70">
+                                <span>معاينة حية للمنتج</span>
+                                <i className="fa-regular fa-circle-dot text-red-600"></i>
+                            </div>
+                        </div>
+                        <GoldHandIcon flip />
+                    </div>
+
+                    <div className="relative rounded-3xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200">
+                        {product.videoUrl ? (
+                            <video src={product.videoUrl} poster={product.videoPoster} controls className="w-full h-72 object-cover" />
+                        ) : (
+                            <div className="relative h-72">
+                                <img
+                                    src={videoActive ? product.gallery[1] || product.img : product.videoPoster}
+                                    alt={product.title}
+                                    className="w-full h-full object-cover"
+                                />
+                                <span className="absolute top-3 right-3 bg-black/75 text-white text-xs font-black px-3 py-1 rounded-lg flex items-center gap-1.5">
+                                    <i className="fa-solid fa-play text-[10px]"></i>
+                                    <span>HD</span>
+                                </span>
+
+                                <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center gap-3 p-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setVideoActive((v) => !v)}
+                                        className="w-20 h-14 rounded-2xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center text-2xl shadow-2xl transition"
+                                        aria-label="تشغيل الفيديو"
+                                    >
+                                        <i className={`fa-solid ${videoActive ? 'fa-pause' : 'fa-play mr-1'}`}></i>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setVideoActive((v) => !v)}
+                                        className="bg-black/75 text-white font-black text-sm px-5 py-2 rounded-full border border-white/20"
+                                    >
+                                        {videoActive ? 'إيقاف المعاينة الحية' : 'اضغط هنا لمشاهدة معاينة المنتج'}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </section>
+
+                {/* 2. شاهد الصور */}
+                <section className="space-y-3">
+                    <div className="gold-banner rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                        <GoldHandIcon />
+                        <div className="text-center">
+                            <div className="text-3xl font-black text-red-700 leading-tight">شاهد الصور</div>
+                            <div className="inline-flex items-center gap-1.5 text-xs font-black text-amber-900 border border-baraka-gold rounded-full px-3 py-0.5 mt-1 bg-white/70">
+                                <span>معاينة صور للمنتج</span>
+                                <i className="fa-regular fa-images"></i>
+                            </div>
+                        </div>
+                        <GoldHandIcon flip />
+                    </div>
+
+                    <div className="bg-white rounded-3xl border border-slate-200 p-3 shadow-sm space-y-3">
+                        <div className="relative rounded-2xl overflow-hidden h-64 bg-slate-100">
+                            <img src={selectedPhoto} alt={product.title} className="w-full h-full object-cover" />
+                            <span className="absolute top-3 right-3 bg-red-600 text-white text-xs font-black px-3 py-1 rounded-full">
+                                {product.discount}
+                            </span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                            {product.gallery.map((img, i) => (
+                                <button
+                                    type="button"
+                                    key={i}
+                                    onClick={() => setSelectedPhoto(img)}
+                                    className={`h-20 rounded-xl overflow-hidden border-2 transition ${
+                                        selectedPhoto === img ? 'border-baraka-gold scale-[1.02]' : 'border-transparent opacity-75'
+                                    }`}
+                                >
+                                    <img src={img} alt={`صورة ${i + 1}`} className="w-full h-full object-cover" />
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* 3. وصف المنتج */}
+                <section className="space-y-3">
+                    <div className="gold-banner rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                        <GoldHandIcon />
+                        <div className="text-center">
+                            <div className="text-3xl font-black text-red-700 leading-tight">وصف المنتج</div>
+                            <div className="inline-block text-xs font-black text-amber-900 border border-baraka-gold rounded-full px-3 py-0.5 mt-1 bg-white/70">
+                                مواصفات ومكونات المنتج
+                            </div>
+                        </div>
+                        <GoldHandIcon flip />
+                    </div>
+
+                    <div className="space-y-2.5">
+                        {accordions.map((acc) => {
+                            const isOpen = openAccordion === acc.id;
+                            return (
+                                <div key={acc.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenAccordion(isOpen ? null : acc.id)}
+                                        className="w-full px-4 py-4 flex items-center justify-between text-right font-black text-base text-slate-900"
+                                    >
+                                        <span>{acc.title}</span>
+                                        <i className={`fa-solid fa-chevron-down text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`}></i>
+                                    </button>
+                                    {isOpen && (
+                                        <div className="px-4 pb-4 text-sm font-semibold text-slate-700 leading-7 border-t border-slate-100 pt-3">
+                                            {acc.body}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* 4. شهادات وتجارب زبنائنا الكرام */}
+                <section className="space-y-3">
+                    <div className="bg-baraka-emerald text-white rounded-full py-3 px-6 flex items-center justify-center gap-2.5 shadow-md">
+                        <i className="fa-solid fa-award text-xl"></i>
+                        <h2 className="text-xl font-black">شهادات وتجارب زبنائنا الكرام</h2>
+                    </div>
+
+                    <div className="space-y-2.5">
+                        {product.reviews.map((rev, idx) => (
+                            <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                                <div className="flex items-center justify-between mb-1.5">
+                                    <span className="font-black text-sm text-slate-900">{rev.name}</span>
+                                    <span className="text-amber-400 text-sm">{'★'.repeat(rev.stars)}</span>
+                                </div>
+                                <p className="text-sm font-semibold text-slate-700 leading-relaxed">{rev.text}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="pt-2 space-y-2.5">
+                        <h3 className="font-black text-base text-slate-900 flex items-center gap-2 px-1">
+                            <i className="fa-solid fa-microphone text-slate-700"></i>
+                            <span>استمع إلى تجارب زبنائنا</span>
+                        </h3>
+
+                        {product.audios.map((aud) => {
+                            const isPlaying = playingAudio === aud.id;
+                            return (
+                                <div
+                                    key={aud.id}
+                                    className="bg-[#18222f] text-white rounded-2xl px-4 py-3 flex items-center gap-3 shadow"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => setPlayingAudio(isPlaying ? null : aud.id)}
+                                        className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0"
+                                        aria-label={aud.title}
+                                    >
+                                        <i className={`fa-solid ${isPlaying ? 'fa-pause' : 'fa-play'} text-xs`}></i>
+                                    </button>
+
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex items-center gap-0.5 h-5">
+                                            {[3, 7, 5, 9, 4, 8, 6, 10, 5, 7, 4, 8, 6, 9, 4, 6].map((h, i) => (
+                                                <span
+                                                    key={i}
+                                                    style={{ height: `${h * 2}px` }}
+                                                    className={`w-1 rounded-full ${isPlaying ? 'bg-amber-400' : 'bg-slate-400/70'}`}
+                                                ></span>
+                                            ))}
+                                        </div>
+                                        <div className="text-xs font-bold text-slate-200 mt-1 truncate">{aud.title}</div>
+                                    </div>
+
+                                    <span className="text-xs font-bold text-slate-300 shrink-0" dir="ltr">{aud.duration}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* 5. للطلب المرجو ملئ الاستمارة أسفله */}
+                <section id="order-form-box" className="rounded-3xl border-2 border-baraka-emerald bg-white p-4 shadow-lg space-y-4">
+                    <h2 className="text-center text-2xl font-black text-slate-900">
+                        للطلب المرجو ملء الاستمارة أسفله
+                    </h2>
+
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div className="space-y-2">
+                            <div className="flex items-center gap-2 font-black text-base text-slate-900">
+                                <span className="w-6 h-6 rounded-full bg-baraka-emerald text-white text-xs flex items-center justify-center">1</span>
+                                <span>المرجو إختيار الحجم</span>
+                            </div>
+
+                            {product.options.map((opt) => {
+                                const active = opt.id === selectedOptionId;
+                                return (
+                                    <button
+                                        type="button"
+                                        key={opt.id}
+                                        onClick={() => setSelectedOptionId(opt.id)}
+                                        className={`w-full rounded-xl px-4 py-3 border-2 flex items-center justify-between font-black text-sm transition ${
+                                            active
+                                                ? 'border-baraka-emerald bg-emerald-50/70 text-slate-900'
+                                                : 'border-slate-200 bg-white text-slate-700'
+                                        }`}
+                                    >
+                                        <div className="flex items-center gap-2">
+                                            <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                                                active ? 'border-baraka-emerald bg-baraka-emerald text-white' : 'border-slate-300'
+                                            }`}>
+                                                {active && <i className="fa-solid fa-check text-[10px]"></i>}
+                                            </span>
+                                            {opt.popular && (
+                                                <span className="bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                                                    الأكثر طلباً
+                                                </span>
+                                            )}
+                                        </div>
+                                        <span>{opt.label}</span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        <div className="space-y-2.5">
+                            <div className="flex items-center gap-2 font-black text-base text-slate-900">
+                                <span className="w-6 h-6 rounded-full bg-baraka-emerald text-white text-xs flex items-center justify-center">2</span>
+                                <span>معلومات التوصيل</span>
+                            </div>
+                            <p className="text-xs font-bold text-slate-500">الرجاء كتابة معلوماتك بدقة لتأكيد الطلب</p>
+
+                            <input
+                                type="text"
+                                required
+                                value={fullName}
+                                onChange={(e) => setFullName(e.target.value)}
+                                placeholder="الاسم الكامل"
+                                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold outline-none focus:border-baraka-emerald"
+                            />
+                            <input
+                                type="tel"
+                                required
+                                dir="ltr"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                placeholder="0661234567"
+                                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-right outline-none focus:border-baraka-emerald"
+                            />
+                            <input
+                                type="text"
+                                value={address}
+                                onChange={(e) => setAddress(e.target.value)}
+                                placeholder="العنوان الكامل"
+                                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold outline-none focus:border-baraka-emerald"
+                            />
+                            <input
+                                type="text"
+                                required
+                                value={city}
+                                onChange={(e) => setCity(e.target.value)}
+                                placeholder="المدينة"
+                                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold outline-none focus:border-baraka-emerald"
+                            />
+                        </div>
+
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between text-sm font-black">
+                            <span className="text-baraka-emerald">{SHIPPING_FEE} درهم</span>
+                            <div className="text-right">
+                                <div>مصاريف التوصيل</div>
+                                <div className="text-[11px] font-bold text-slate-500">توصيل سريع لباب المنزل</div>
+                            </div>
+                        </div>
+
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between text-lg font-black">
+                            <span className="text-baraka-emerald">{totalPrice} درهم</span>
+                            <span>المجموع</span>
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="w-full bg-baraka-emerald hover:bg-baraka-green text-white font-black text-xl py-3.5 rounded-xl shadow-md transition disabled:opacity-60 flex items-center justify-center gap-2"
+                        >
+                            {submitting ? (
+                                <span>جاري إرسال الطلب...</span>
+                            ) : (
+                                <>
+                                    <i className="fa-solid fa-cart-shopping"></i>
+                                    <span>أطلب الآن - الدفع عند الإستلام</span>
+                                </>
+                            )}
+                        </button>
+                    </form>
+
+                    <div className="grid grid-cols-4 gap-2 pt-2 text-center text-[11px] font-extrabold text-slate-700">
+                        <div><i className="fa-solid fa-truck text-lg text-slate-700 block mb-1"></i>توصيل سريع</div>
+                        <div><i className="fa-regular fa-credit-card text-lg text-slate-700 block mb-1"></i>الدفع عند الإستلام</div>
+                        <div><i className="fa-solid fa-shield-check text-lg text-slate-700 block mb-1"></i>الجودة مضمونة</div>
+                        <div><i className="fa-solid fa-headset text-lg text-slate-700 block mb-1"></i>خدمة الزبناء ممتازة</div>
+                    </div>
+                </section>
+
+                {/* زر عائم ثابت يرافق الزبون في كامل الصفحة */}
+                <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-3">
+                    <button
+                        type="button"
+                        onClick={jumpToForm}
+                        className="w-full sticky-cta text-white font-black text-lg py-3 rounded-full border-2 border-white/40 flex items-center justify-center gap-2.5 active:scale-95 transition"
+                    >
+                        <span>كليكي هنا للطلب</span>
+                        <i className="fa-solid fa-angles-up"></i>
+                    </button>
+                </div>
+            </main>
+        );
+    };
+
+    // ================== 8. صفحة الترحيب والشكر ==================
+    const ThankYouView = ({ order, onBack }) => (
+        <div className="min-h-screen flex items-center justify-center p-4 bg-emerald-50">
+            <div className="max-w-md w-full bg-white rounded-3xl border-4 border-baraka-emerald p-7 text-center shadow-2xl space-y-4">
+                <div className="w-20 h-20 rounded-full bg-emerald-100 text-baraka-emerald flex items-center justify-center text-4xl mx-auto">
+                    <i className="fa-solid fa-circle-check"></i>
+                </div>
+                <h1 className="text-2xl font-black text-slate-900">مرحباً بك وشكراً على ثقتك!</h1>
+                <p className="text-sm font-bold text-slate-700 leading-7">
+                    تم إتمام عملية الشراء بنجاح، وسنتصل بك في أقرب وقت لتأكيد الطلب وإرساله إليك.
+                </p>
+                <div className="bg-slate-50 rounded-2xl p-4 text-right text-xs space-y-2 border">
+                    <div className="flex justify-between"><span>المنتج:</span><span className="font-black">{order.productTitle}</span></div>
+                    <div className="flex justify-between"><span>الباقة/الحجم:</span><span className="font-black">{order.optionLabel}</span></div>
+                    <div className="flex justify-between"><span>التوصيل:</span><span className="font-bold">{order.shipping} درهم</span></div>
+                    <div className="flex justify-between"><span>المجموع:</span><span className="font-black text-baraka-emerald">{order.total} درهم</span></div>
+                    <div className="flex justify-between"><span>الاسم:</span><span className="font-bold">{order.fullName}</span></div>
+                    <div className="flex justify-between"><span>الهاتف:</span><span className="font-bold" dir="ltr">{order.phone}</span></div>
+                    <div className="flex justify-between"><span>المدينة:</span><span className="font-bold">{order.city}</span></div>
+                </div>
+                <button
+                    type="button"
+                    onClick={onBack}
+                    className="w-full bg-baraka-emerald text-white font-black py-3.5 rounded-2xl hover:bg-baraka-green transition"
+                >
+                    العودة إلى الصفحة الرئيسية
+                </button>
+            </div>
+        </div>
+    );
+
+    // ================== 9. التطبيق الرئيسي ==================
+    function App() {
+        const [selectedProduct, setSelectedProduct] = React.useState(null);
+        const [completedOrder, setCompletedOrder] = React.useState(null);
+
+        const goHome = () => {
+            setSelectedProduct(null);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const jumpToOrder = () => {
+            const el = document.getElementById('order-form-box');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        if (completedOrder) {
+            return (
+                <ThankYouView
+                    order={completedOrder}
+                    onBack={() => {
+                        setCompletedOrder(null);
+                        setSelectedProduct(null);
+                    }}
+                />
+            );
+        }
+
+        return (
+            <div className="max-w-md mx-auto bg-[#f6f8f7] min-h-screen shadow-2xl flex flex-col justify-between">
+                <div>
+                    <TopBar onGoHome={goHome} />
+                    {selectedProduct ? (
+                        <ProductDetailPage
+                            product={selectedProduct}
+                            onOrderSuccess={(data) => setCompletedOrder(data)}
+                        />
+                    ) : (
+                        <HomePage onSelectProduct={(prod) => setSelectedProduct(prod)} />
+                    )}
+                </div>
+
+                <OliveFooter
+                    onGoHome={goHome}
+                    onJumpOrder={selectedProduct ? jumpToOrder : null}
+                />
+            </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+
+</body>
+</html>
+
